@@ -154,21 +154,46 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
-  background-image: radial-gradient(
-    circle at 1px 1px,
-    rgba(255,255,255,0.4) 1px,
-    transparent 0
-  );
-  background-size: 40px 40px;
-}
-.soft-card {
-  @apply bg-[#f4f6f8] border border-[#e6e9ed] rounded-2xl transition-all duration-300;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    @apply bg-background text-foreground;
+  }
+
+  .soft-card {
+    @apply bg-[#f4f6f8] border border-[#e6e9ed] rounded-2xl transition-all duration-300;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  }
+
+  .soft-card:hover {
+    @apply bg-white;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  }
+
 }
 
-.soft-card:hover {
-  @apply bg-white;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+/* --- CUSTOM SCROLLBAR (Glassmorphism Style) --- */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
 }
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  /* gray-400 with 40% opacity */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(156, 163, 175, 0.7);
+  /* slightly darker on hover */
+}
+
+/* For Mozilla Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(156, 163, 175, 0.4) transparent;
 }
